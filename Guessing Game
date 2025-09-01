@@ -1,0 +1,54 @@
+import java.util.Scanner;
+import java.util.Random;
+
+public class GuessingGame {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Random rand = new Random();
+        boolean playAgain = true;
+
+        System.out.println("=== Welcome to the Guessing Game ===");
+
+        while (playAgain) {
+            // User chooses range
+            System.out.print("\nEnter the maximum number for the range (e.g., 100, 500, 1000): ");
+            int maxRange = sc.nextInt();
+
+            int numberToGuess = rand.nextInt(maxRange) + 1;
+            int guess = 0;
+            int attempts = 0;
+            int maxAttempts = 7; // limit number of guesses
+
+            System.out.println("I have chosen a number between 1 and " + maxRange + ".");
+            System.out.println("You have " + maxAttempts + " attempts to guess it!");
+
+            // Game loop with limited attempts
+            while (guess != numberToGuess && attempts < maxAttempts) {
+                System.out.print("Enter your guess: ");
+                guess = sc.nextInt();
+                attempts++;
+
+                if (guess < numberToGuess) {
+                    System.out.println("📉 Too low! Attempts left: " + (maxAttempts - attempts));
+                } else if (guess > numberToGuess) {
+                    System.out.println("📈 Too high! Attempts left: " + (maxAttempts - attempts));
+                } else {
+                    System.out.println("🎉 Correct! You guessed the number in " + attempts + " attempts.");
+                }
+            }
+
+            // If user fails
+            if (guess != numberToGuess) {
+                System.out.println("❌ Out of attempts! The correct number was: " + numberToGuess);
+            }
+
+            // Play again option
+            System.out.print("\nDo you want to play again? (yes/no): ");
+            String response = sc.next();
+            playAgain = response.equalsIgnoreCase("yes");
+        }
+
+        System.out.println("\n👋 Thanks for playing! See you next time.");
+        sc.close();
+    }
+}
